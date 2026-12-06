@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JAVA_HOME'
+        maven 'M2_HOME'
+    }
+
+    stages {
+        stage('GIT') {
+            steps {
+                git branch: 'master',
+                    changelog: false,
+                    url: 'https://github.com/azizgrp/simple-java-maven-app.git'
+            }
+        }
+
+        stage('MAVEN Build') {
+            steps {
+                sh 'mvn -B -DskipTests clean compile'
+            }
+        }
+    }
+}
